@@ -6,7 +6,7 @@ on:
       version:
         description: 'dsh version to bake in (npm @deepseek-ai/dsh)'
         required: true
-        default: '0.2.3-alpha.2'
+        default: '0.2.3-alpha.4'
       profile:
         description: 'default profile name inside the image'
         required: false
@@ -38,8 +38,8 @@ jobs:
           build-args: |
             DSH_VERSION=${{ inputs.version }}
             DSH_PROFILE=${{ inputs.profile }}
+          # a4: never move :latest; production compose pins an explicit tag
           tags: |
             ghcr.io/${{ github.repository_owner }}/dsh:${{ inputs.version }}-patched
-            ghcr.io/${{ github.repository_owner }}/dsh:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
